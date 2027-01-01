@@ -7,6 +7,7 @@ import org.lushplugins.regrowthfroogle.RegrowthFroogle;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
@@ -25,7 +26,7 @@ public class Placeholders {
     @SubPlaceholder("countdown")
     public String countdown() {
         LocalDateTime next = RegrowthFroogle.getInstance().getNextFeedingTime();
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Berlin"));
         if (now.toLocalDate().isEqual(next.toLocalDate())) {
             Duration duration = Duration.between(now, next);
             return TimeFormatter.formatDuration(Duration.between(now, next),  TimeFormatter.FormatType.SHORT_FORM);

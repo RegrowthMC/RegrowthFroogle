@@ -10,15 +10,13 @@ import org.lushplugins.regrowthfroogle.listener.ItemPoolListener;
 import org.lushplugins.regrowthfroogle.placeholder.Placeholders;
 import org.lushplugins.regrowthfroogle.util.NPCHelper;
 
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.*;
 import java.util.concurrent.TimeUnit;
 
 public final class RegrowthFroogle extends SpigotPlugin {
     private static RegrowthFroogle plugin;
 
-    private LocalDateTime nextFeedingTime = LocalDate.now()
+    private LocalDateTime nextFeedingTime = LocalDate.now(ZoneId.of("Europe/Berlin"))
         .withDayOfMonth(1)
         .atTime(16, 0, 0);
 
@@ -38,7 +36,7 @@ public final class RegrowthFroogle extends SpigotPlugin {
 
         // Makes Froogle slowly shrink during the last 2 weeks before feeding time
         Bukkit.getScheduler().runTaskTimer(this, () -> {
-            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Berlin"));
             Duration duration = Duration.between(now, getNextFeedingTime());
             if (duration.toDays() > 14) {
                 return;
@@ -60,7 +58,7 @@ public final class RegrowthFroogle extends SpigotPlugin {
     }
 
     public LocalDateTime getNextFeedingTime() {
-        if (!LocalDateTime.now().isBefore(nextFeedingTime)) {
+        if (!LocalDateTime.now(ZoneId.of("Europe/Berlin")).isBefore(nextFeedingTime)) {
             nextFeedingTime = nextFeedingTime.plusMonths(1);
         }
 
